@@ -6,6 +6,9 @@
 
 **Your Fermax DUOXME door phone, in the Mac menu bar.**
 
+Live video, two-way audio, one-click door opening and a call history that never expires —
+for DUOX PLUS / blueStream video intercoms, on macOS.
+
 [**⬇︎ Download PorteroBar.dmg**](../../releases/tag/latest) · macOS 13+ · Apple silicon &amp; Intel · 2 MB
 
 </div>
@@ -27,6 +30,22 @@ its photo, on your own disk, forever**.
 
 > This is an independent app. It is not made by, endorsed by or affiliated with Fermax, and it talks
 > to their cloud the way their own app does — an unofficial API they can change at any time.
+
+## Works with
+
+Any installation you can already control from the Fermax **DUOXME** app (formerly **blueStream**,
+also known as *Fermax Blue*) — a **DUOX PLUS** system with a WiFi monitor registered to a Fermax
+account. There is nothing to set up on the intercom: PorteroBar signs in to the same cloud the phone
+app uses, and offers whatever doors that account can already open.
+
+Built and used daily against a **VEO-XS WIFI** monitor with two entrances (street door and inner
+gate). Other DUOXME monitors talk to the same cloud and should behave the same way, though they have
+not been tested here.
+
+It needs an internet connection, and that is not laziness: the door station **exposes nothing on the
+local network** — a full TCP scan finds no open ports, and there is no mDNS, SSDP, SIP or ONVIF. It
+is a purely outbound client of the Fermax cloud, so the cloud is the only way in, for this app
+exactly as for the official one.
 
 ## Install
 
@@ -96,10 +115,10 @@ drive it:
 | URL | What it does |
 |---|---|
 | `porterobar://open?door=GENERAL` | Open a door (`GENERAL` inner gate, `ZERO` street) |
-| `porterobar://camara` | Turn the entrance camera on and show the live panel |
+| `porterobar://camera` | Turn the entrance camera on and show the live panel (`?door=` for a specific one) |
 | `porterobar://simulate` | Rehearse a call (`?door=ZERO` for a specific one) |
-| `porterobar://historial` · `porterobar://foto` | Open the history · the last photo |
-| `porterobar://ajustes` · `porterobar://popover` | Open Settings · the menu panel |
+| `porterobar://history` · `porterobar://photo` | Open the history · the last photo, full screen |
+| `porterobar://settings` · `porterobar://popover` | Open Settings · the menu panel |
 
 `porterobar://open` deliberately requires a door: there is no "open the first one", because the first
 one is the street.
@@ -143,12 +162,26 @@ sent. That file answers most questions before any guessing starts.
 | Symptom | Usually |
 |---|---|
 | Someone rang, the Mac said nothing | The account is signed in **somewhere else** — a phone, or another Mac — and took the push. One account per Mac. |
-| Nothing works right after signing in | Registering for push takes 15–20 seconds. The menu panel shows a green dot and **"En línea"** once it is actually listening. |
+| Nothing works right after signing in | Registering for push takes 15–20 seconds. The menu panel shows a green dot once it is actually listening to the doorbell. |
 | `invalid_client` when signing in | The OAuth `Basic` needs updating (Fermax rotates it); it is editable in Settings. |
 | `invalid_grant` when signing in | Wrong password — a different error from the one above, on purpose. |
-| No picture, just the spinner | "See and talk to the visitor" is off in Settings. |
+| No picture, just the spinner | Live video is switched off in Settings. |
 | "The intercom is already in a call" | Someone else is on it right now; the entrance camera cannot be borrowed mid-call. |
 | "The cloud never stored this photo" | Fermax listed the call but saved no image. Not much to be done. |
 | macOS asks about **Local Network** | Video looking for the short path. Deny it if you like — it still works, via Fermax's relay. |
+
+## Related projects
+
+- [`bvis/fermax-blue-hass`](https://github.com/bvis/fermax-blue-hass) — the same Fermax cloud API
+  from **Home Assistant**, in Python. If you want the intercom in a smart-home dashboard rather than
+  a Mac menu bar, start there.
+- Fermax publishes **no public API**. Both projects work by speaking the mobile app's own protocol,
+  which means either can break the day Fermax changes something.
+
+## Reporting problems
+
+Open an [issue](../../issues). The useful attachment is `~/Library/Logs/PorteroBar/portero.log`: it
+holds no credentials, but it does name your doors and the times people rang, so redact whatever you
+would rather not publish.
 
 The source code lives in a private repository; this one exists to hand out the builds.
