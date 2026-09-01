@@ -70,8 +70,9 @@ and installs them on its own — never in the middle of a call.
 limit applies across devices: two Macs sharing an account steal the doorbell from each other, and so
 does the DUOXME app on your phone.
 
-In the DUOXME app, invite one guest user per Mac — `you+imac@gmail.com`, `you+macbook@gmail.com` —
-and sign each Mac in with its own. Blue allows 1 administrator + 5 guests, up to 8 devices. Because
+In the DUOXME app, invite one guest user per Mac and sign each Mac in with its own. Most mail
+providers let you do this without new mailboxes, by adding a suffix to your own address —
+`you+imac@example.com`, `you+macbook@example.com`. Blue allows 1 administrator + 5 guests, up to 8 devices. Because
 the door-opening registry records who opened, your history also ends up telling you *which Mac* let
 someone in.
 
