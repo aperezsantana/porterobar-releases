@@ -179,18 +179,19 @@ sent. That file answers most questions before any guessing starts.
 - Fermax publishes **no public API**. Both projects work by speaking the mobile app's own protocol,
   which means either can break the day Fermax changes something.
 
-## Licence and terms
+## Licence
 
-PorteroBar is free to use and comes with **no warranty of any kind**. It is worth being plain about
-that, because this app opens a street door: use it if it is useful to you, and do not rely on it for
-anything where a missed doorbell or a door that fails to open matters.
+PorteroBar is **MIT-licensed** — see [`LICENSE`](LICENSE). Use it, change it, build on it; MIT asks
+only that the copyright notice travels with it. The source repository is still private, so for now
+the licence covers the build published here and the documentation in this repository.
 
-The app itself is not open source — the code lives in a private repository, and no licence is granted
-to redistribute or modify the build published here.
+MIT also disclaims all warranty, which is worth repeating in plain words because this app opens a
+street door: **there is no warranty of any kind.** Use it if it is useful to you, and do not rely on
+it for anything where a missed doorbell, or a door that fails to open, actually matters.
 
-The live video and audio inside it, however, is built on other people's work:
-`mediasoup-client`, `socket.io-client` and their dependency trees, 21 packages under the MIT and ISC
-licences. Those licences require their copyright notices to travel with every copy, so
+The live video and audio is built on other people's work: `mediasoup-client`, `socket.io-client` and
+their dependency trees — 21 packages under the MIT and ISC licences. Those licences require their
+copyright notices to travel with every copy, so
 [**`THIRD-PARTY-NOTICES.txt`**](THIRD-PARTY-NOTICES.txt) reproduces all of them in full, and the same
 file ships at the top level of the DMG and inside the app bundle.
 
